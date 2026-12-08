@@ -10,10 +10,11 @@ type Item = Link | { label: string; href?: string; links: Link[] };
 const ADMIN_MENU: Item[] = [
   { href: "/", label: "Home" },
   { label: "Sales", href: "/sales", links: [{ href: "/sales", label: "Dashboard" }, { href: "/ledger", label: "Ledger" }, { href: "/appointments", label: "Appointments" }, { href: "/customers", label: "Customers" }, { href: "/forms", label: "Forms" }, { href: "/commissions", label: "Commissions" }] },
+  { label: "Setter", href: "/setter", links: [{ href: "/setter", label: "Call list" }, { href: "/setter/leads", label: "Leads" }, { href: "/setter/board", label: "Board" }, { href: "/water", label: "Water reports" }] },
   { label: "Operations", href: "/operations", links: [{ href: "/operations", label: "Dashboard" }, { href: "/calendar", label: "Calendar" }, { href: "/inventory", label: "Inventory" }, { href: "/capacity", label: "Capacity" }, { href: "/activity", label: "Activity" }, { href: "/installs", label: "Installs" }] },
   { label: "Finance", href: "/reports", links: [{ href: "/bank", label: "Bank" }, { href: "/reports", label: "Reports" }] },
 ];
-const SALES_MENU: Item[] = [{ href: "/appointments", label: "Appointments" }, { href: "/customers", label: "Customers" }, { href: "/me", label: "My commissions" }, { href: "/forms/sale", label: "Sales form" }];
+const SALES_MENU: Item[] = [{ href: "/setter", label: "Call list" }, { href: "/appointments", label: "Appointments" }, { href: "/customers", label: "Customers" }, { href: "/water", label: "Water reports" }, { href: "/me", label: "My commissions" }, { href: "/forms/sale", label: "Sales form" }];
 const INSTALLER_MENU: Item[] = [{ href: "/installs", label: "Installs" }, { href: "/me", label: "My commissions" }, { href: "/forms/install", label: "Installer form" }];
 
 const isOn = (href: string, path: string) => (href === "/" ? path === "/" : path.startsWith(href));
