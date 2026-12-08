@@ -42,3 +42,44 @@ npm test
 The importer refuses to commit unless every Mission Control number on every row is
 reproduced within 1 cent. Values Mission Control pinned by hand over its own formula
 are listed in the report and not carried over. Re-importing the same file needs `--replace`.
+
+## Setter + Water — the AquaReport / AquaHQ rebuild (Dec 2026)
+
+The front of the sale, brought into the ledger app so there's one system instead
+of AquaReport (setter) + AquaHQ (ledger) + two logins.
+
+```
+supabase/migrations/20261208_1400_setter.sql   leads, calls, water_reports, water_report_readings
+src/lib/setter/call-list.ts     who-to-call-now ordering (pure, tested)
+src/lib/setter/board.ts         dials / good dials / booked / time-to-first-call (pure, tested)
+src/lib/setter/board-data.ts    the board numbers straight from Postgres
+src/lib/setter/leads.ts         call list, lead table, call logging (advances the lead)
+src/lib/water/reports.ts        water report create + score + public lookup
+app/setter/                     Call list, Leads, Board  (admin + sales roles)
+app/water/                      Water report list + builder
+app/r/[token]/                  the customer's public water report (no login, like /c/)
+scripts/import-aquareport.ts    pull live leads from the AquaReport read-only API
+scripts/seed-demo.ts            demo leads + a sample water report for local dev
+```
+
+Call order (same rule AquaReport used): reached out since our last try → in within
+the hour → promised call backs due → the rest of the brand-new leads → next tries due.
+A good dial is 1:15+. Time-to-first-call leaves imported lists out.
+
+### Try it locally
+```bash
+npm run db:migrate
+npx tsx scripts/seed-demo.ts      # 7 demo leads + a water report
+npm run dev                       # /setter , /setter/board , /water , /r/<token>
+```
+
+### Load live data (needs a full read-only key, not the marketing-only one)
+```bash
+AQUAREPORT_API_KEY=aq_live_... npx tsx scripts/import-aquareport.ts --dry   # fetch + count, no writes
+AQUAREPORT_API_KEY=aq_live_... npx tsx scripts/import-aquareport.ts         # upsert leads (idempotent)
+```
+
+### Still to wire for go-live
+- A Postgres project (the Masterdash Supabase project is paused; org is at the 2-active-free cap) and `DATABASE_URL` / Vercel env.
+- GHL calendar tokens (`GHL_WILMINGTON_TOKEN`, `GHL_MYRTLE_TOKEN`) for the live sales/installer calendars.
+- Mapping the importer's deals/payments/installs into the existing ledger (leads are mapped; the rest report as available).

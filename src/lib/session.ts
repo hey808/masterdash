@@ -92,13 +92,13 @@ export async function verifySession(cookie: string | undefined | null): Promise<
 
 /** Pages and APIs each role may use. Admin may use everything. */
 const ALLOWED: Record<Exclude<Role, "admin">, RegExp[]> = {
-  sales: [/^\/appointments(\/|$)/, /^\/api\/appointments$/, /^\/agreements(\/|$)/, /^\/api\/agreements(\/|$)/, /^\/customers(\/|$)/, /^\/api\/customers(\/|$)/, /^\/me(\/|$)/, /^\/forms\/sale(\/|$)/, /^\/api\/forms\/sale$/],
+  sales: [/^\/appointments(\/|$)/, /^\/api\/appointments$/, /^\/agreements(\/|$)/, /^\/api\/agreements(\/|$)/, /^\/customers(\/|$)/, /^\/api\/customers(\/|$)/, /^\/me(\/|$)/, /^\/forms\/sale(\/|$)/, /^\/api\/forms\/sale$/, /^\/setter(\/|$)/, /^\/water(\/|$)/, /^\/api\/calls$/, /^\/api\/leads$/, /^\/api\/water-reports$/],
   installer: [/^\/installs(\/|$)/, /^\/api\/appointments$/, /^\/me(\/|$)/, /^\/forms\/install(\/|$)/, /^\/api\/forms\/install$/],
 };
 
 /** Paths anyone can reach, signed in or not. */
 /** Customers open their agreement by its secret link: /c/<token>, /c/<token>/pdf and /api/c/<token>. */
-export const isPublicPath = (p: string) => p === "/login" || p === "/api/login" || p === "/api/logout" || p.startsWith("/c/") || p.startsWith("/api/c/");
+export const isPublicPath = (p: string) => p === "/login" || p === "/api/login" || p === "/api/logout" || p.startsWith("/c/") || p.startsWith("/api/c/") || p.startsWith("/r/") || p.startsWith("/api/r/");
 
 export function canAccess(role: Role, pathname: string): boolean {
   if (role === "admin") return true;
